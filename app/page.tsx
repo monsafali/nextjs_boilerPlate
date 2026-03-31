@@ -1,21 +1,15 @@
-import Image from "next/image";
+import db from "@/lib/prisma";
 
 
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
-export default function Home() {
+export default async function Home() {
   return (
     <>
-      <Show when="signed-out">
-        <SignInButton />
-        <SignUpButton>
-          <button className="bg-[#6c47ff] text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
-            Sign Up
-          </button>
-        </SignUpButton>
-      </Show>
-      <Show when="signed-in">
-        <UserButton />
-      </Show>
+      <div className="flex flex-col items-center justify-center min-h-screen py-2">
+        <h1 className="text-4xl font-bold">Welcome to Socially!</h1>
+        <p className="mt-4 text-lg text-gray-600">
+          Connect with friends and share your moments.
+        </p>
+      </div>
     </>
   );
 }
